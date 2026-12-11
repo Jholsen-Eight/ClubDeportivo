@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="club_primary">#4B8BF5</color>
+    <color name="club_on_primary">#FFFFFF</color>
+    <color name="club_primary_container">#0B3D91</color>
+    <color name="club_on_primary_container">#D9E2FF</color>
+
+    <color name="club_secondary">#F2A900</color>
+    <color name="club_on_secondary">#1A1A1A</color>
+    <color name="club_secondary_container">#594300</color>
+    <color name="club_on_secondary_container">#FFE08A</color>
+
+    <color name="club_surface">#1E1E1E</color>
+    <color name="club_background">#121212</color>
+    <color name="club_on_surface">#E3E3E3</color>
+    <color name="club_surface_variant">#2A2F38</color>
+    <color name="club_on_surface_variant">#C4C7C5</color>
+    <color name="club_surface_container">#252830</color>
+    <color name="club_outline">#8C919A</color>
+    <color name="club_outline_variant">#44474E</color>
+
+    <color name="club_error">#F2B8B5</color>
+    <color name="club_on_error">#601410</color>
+    <color name="club_error_container">#8C1D18</color>
+    <color name="club_on_error_container">#F9DEDC</color>
+</resources>
