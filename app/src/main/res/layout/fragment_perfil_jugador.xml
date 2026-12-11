@@ -15,6 +15,7 @@
     </com.google.android.material.appbar.MaterialToolbar>
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="16dp">
+
             <com.google.android.material.imageview.ShapeableImageView android:id="@+id/ivFoto" android:layout_width="160dp" android:layout_height="160dp"
                 android:scaleType="centerCrop" app:shapeAppearanceOverlay="@style/Club.Avatar" android:src="@drawable/ic_person"
                 android:background="?attr/colorSurfaceVariant" android:contentDescription="@string/cd_foto"/>
@@ -32,6 +33,20 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="32dp" android:orientation="horizontal"><TextView style="@style/Club.Dato.Label" android:layout_height="wrap_content" android:text="@string/lbl_nacimiento"/><TextView android:id="@+id/tvNacimiento" style="@style/Club.Dato.Valor" android:layout_height="wrap_content"/></LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Banner de Perfil en la parte inferior -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Club.Card"
+                android:layout_width="match_parent" android:layout_height="150dp"
+                android:layout_marginTop="16dp" android:layout_marginBottom="8dp"
+                app:cardCornerRadius="16dp" app:cardElevation="2dp">
+                <ImageView android:id="@+id/ivPerfilBanner"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_ucl_star"
+                    android:contentDescription="Banner de Perfil"/>
+            </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

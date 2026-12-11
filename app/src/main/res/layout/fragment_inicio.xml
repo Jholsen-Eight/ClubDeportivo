@@ -25,6 +25,19 @@
                 android:textAppearance="?attr/textAppearanceHeadlineSmall"
                 tools:text="Hola, Rosa Mendoza" />
 
+            <!-- Banner / Imagen Destacada del Jugador -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Club.Card"
+                android:layout_width="match_parent" android:layout_height="180dp"
+                android:layout_marginTop="16dp" android:layout_marginBottom="8dp"
+                app:cardCornerRadius="16dp" app:cardElevation="2dp">
+                <ImageView android:id="@+id/ivJugadorDestacado"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_person"
+                    android:contentDescription="Jugador Destacado"/>
+            </com.google.android.material.card.MaterialCardView>
+
             <TextView style="@style/Club.Seccion"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:text="@string/inicio_resumen" />

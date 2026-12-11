@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
 
     /** Destinos de primer nivel: en ellos se muestra la barra inferior. */
     private static final Set<Integer> DESTINOS_RAIZ = new HashSet<>(Arrays.asList(
-            R.id.nav_inicio, R.id.nav_personas, R.id.nav_campeonatos, R.id.nav_equipos, R.id.nav_perfil));
+            R.id.nav_inicio, R.id.nav_personas, R.id.nav_campeonatos, R.id.nav_equipos, R.id.nav_partidos, R.id.nav_perfil));
 
     private ActivityMainBinding b;
     private SessionManager sesion;
@@ -69,13 +69,14 @@ public class MainActivity extends AppCompatActivity {
         grafo.setStartDestination(inicioId);
         nav.setGraph(grafo);
 
-        if (jugador) {
-            b.bottomNav.setVisibility(View.GONE);
-            return;
-        }
-
         b.bottomNav.getMenu().clear();
-        b.bottomNav.inflateMenu(sesion.esAdmin() ? R.menu.menu_bottom_admin : R.menu.menu_bottom_delegado);
+        if (sesion.esAdmin()) {
+            b.bottomNav.inflateMenu(R.menu.menu_bottom_admin);
+        } else if (sesion.esDelegado()) {
+            b.bottomNav.inflateMenu(R.menu.menu_bottom_delegado);
+        } else {
+            b.bottomNav.inflateMenu(R.menu.menu_bottom_jugador);
+        }
         NavigationUI.setupWithNavController(b.bottomNav, nav);
 
         nav.addOnDestinationChangedListener((controller, destino, args) ->

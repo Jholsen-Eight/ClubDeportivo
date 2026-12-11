@@ -45,6 +45,7 @@ dependencies {
     implementation(libs.exifinterface)
     implementation(libs.swiperefreshlayout)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.glide)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

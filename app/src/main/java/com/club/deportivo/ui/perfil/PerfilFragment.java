@@ -39,6 +39,9 @@ public class PerfilFragment extends Fragment {
     private Usuario usuario;
     private Persona persona;
 
+    /** URL del banner de perfil. ¡Pega aquí tu enlace web de imagen! */
+    private static final String URL_PERFIL_BANNER = "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=1000&auto=format&fit=crop";
+
     private final SelectorFoto selectorFoto = new SelectorFoto(this, this::guardarFoto);
 
     private static class Datos {
@@ -59,6 +62,14 @@ public class PerfilFragment extends Fragment {
         b.btnCambiarFoto.setOnClickListener(v -> selectorFoto.mostrar());
         b.chipPosicion.setClickable(false);
         b.chipEstado.setClickable(false);
+
+        com.bumptech.glide.Glide.with(this)
+                .load(URL_PERFIL_BANNER)
+                .centerCrop()
+                .placeholder(R.drawable.ic_ucl_star)
+                .error(R.drawable.ic_ucl_star)
+                .into(b.ivPerfilBanner);
+
         cargar();
     }
 

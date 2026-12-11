@@ -26,6 +26,9 @@ public class InicioFragment extends Fragment {
 
     private FragmentInicioBinding b;
 
+    /** URL de la imagen del jugador destacado. ¡Pega aquí tu enlace web de imagen! */
+    private static final String URL_JUGADOR_DESTACADO = "https://plus.unsplash.com/premium_photo-1779636968567-d1baff34485d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
+
     /** Datos que se cargan juntos en una sola tarea de fondo. */
     private static class Datos {
         ResumenInicio resumen;
@@ -50,6 +53,13 @@ public class InicioFragment extends Fragment {
         b.cardDelegados.setOnClickListener(irAPersonas);
         b.cardMenores.setOnClickListener(irAPersonas);
         b.cardSinAcceso.setOnClickListener(irAPersonas);
+
+        com.bumptech.glide.Glide.with(this)
+                .load(URL_JUGADOR_DESTACADO)
+                .centerCrop()
+                .placeholder(R.drawable.ic_person)
+                .error(R.drawable.ic_person)
+                .into(b.ivJugadorDestacado);
 
         cargar();
     }
