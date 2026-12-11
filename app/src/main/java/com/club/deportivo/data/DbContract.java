@@ -8,7 +8,7 @@ public final class DbContract {
 
     public static final String DB_NOMBRE = "club.db";
     /** Subir este número cuando cambie el esquema (ver DbHelper.onUpgrade). */
-    public static final int DB_VERSION = 2;
+    public static final int DB_VERSION = 3;
 
     private DbContract() { }
 
@@ -81,6 +81,22 @@ public final class DbContract {
         public static final String REGISTRADO_POR = "registrado_por";
 
         private InscripcionEquipoT() { }
+    }
+
+    public static final class PartidoT {
+        public static final String TABLA = "partido";
+        public static final String ID = "id_partido";
+        public static final String ID_CAMPEONATO = "id_campeonato";
+        public static final String ID_EQUIPO_LOCAL = "id_equipo_local";
+        public static final String ID_EQUIPO_VISITA = "id_equipo_visita";
+        public static final String FECHA = "fecha";
+        public static final String HORA = "hora";
+        public static final String CAMPO = "campo";
+        public static final String GOLES_LOCAL = "goles_local";
+        public static final String GOLES_VISITA = "goles_visita";
+        public static final String ESTADO = "estado";
+
+        private PartidoT() { }
     }
 
     // =====================================================================
@@ -168,5 +184,19 @@ public final class DbContract {
             "fecha_inscripcion TEXT NOT NULL DEFAULT (datetime('now', 'localtime')), " +
             "registrado_por INTEGER NOT NULL REFERENCES usuario(id), " +
             "PRIMARY KEY (id_campeonato, id_equipo)" +
+            ");";
+
+    static final String SQL_CREAR_PARTIDO =
+            "CREATE TABLE partido (" +
+            "id_partido INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "id_campeonato INTEGER NOT NULL REFERENCES campeonato(id_campeonato) ON DELETE CASCADE, " +
+            "id_equipo_local INTEGER NOT NULL REFERENCES equipo(id_equipo) ON DELETE CASCADE, " +
+            "id_equipo_visita INTEGER NOT NULL REFERENCES equipo(id_equipo) ON DELETE CASCADE, " +
+            "fecha TEXT NOT NULL, " +
+            "hora TEXT NOT NULL, " +
+            "campo TEXT NOT NULL, " +
+            "goles_local INTEGER NOT NULL DEFAULT 0, " +
+            "goles_visita INTEGER NOT NULL DEFAULT 0, " +
+            "estado TEXT NOT NULL DEFAULT 'PROGRAMADO' CHECK (estado IN ('PROGRAMADO', 'FINALIZADO'))" +
             ");";
 }

@@ -1,7 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Grafo de navegación. Los id de los destinos raíz coinciden con los del menú inferior
-     (nav_inicio, nav_personas, nav_campeonatos, nav_equipos, nav_perfil) para que NavigationUI los enlace.
-     El destino inicial se cambia por código según el rol (MainActivity). -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
@@ -26,6 +23,11 @@
         android:id="@+id/nav_equipos"
         android:name="com.club.deportivo.ui.equipos.ListaEquiposFragment"
         android:label="Equipos" />
+
+    <fragment
+        android:id="@+id/nav_partidos"
+        android:name="com.club.deportivo.ui.partidos.ListaPartidosFragment"
+        android:label="Partidos" />
 
     <fragment
         android:id="@+id/nav_usuarios"

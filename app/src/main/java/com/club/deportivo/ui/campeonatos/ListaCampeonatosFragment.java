@@ -44,6 +44,8 @@ public class ListaCampeonatosFragment extends Fragment {
         boolean puedeCrear = sesion.esAdmin();
         b.fabAgregarCampeonato.setVisibility(puedeCrear ? View.VISIBLE : View.GONE);
         b.fabAgregarCampeonato.setOnClickListener(v -> mostrarDialogoNuevoCampeonato());
+        b.btnVerPartidos.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.nav_partidos));
 
         adapter = new CampeonatoAdapter(c -> {
             Bundle args = new Bundle();

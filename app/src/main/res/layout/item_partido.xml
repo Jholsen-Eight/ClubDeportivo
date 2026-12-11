@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp" android:layout_marginVertical="4dp"
+    app:cardCornerRadius="12dp" app:cardElevation="2dp" android:clickable="true" android:focusable="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:id="@+id/tvCampeonato" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorPrimary" tools:text="Copa Apertura 2026"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+
+            <TextView android:id="@+id/tvLocal" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" android:gravity="end" tools:text="Halcones FC"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp" android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:text="VS" android:textColor="?attr/colorOnSurfaceVariant"/>
+
+            <TextView android:id="@+id/tvVisita" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" android:gravity="start" tools:text="Deportivo Rayo"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvFechaHoraCampo" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant"
+            android:gravity="center" tools:text="Fecha: 2026-03-15 | Hora: 15:30 | Cancha Principal 1"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="end" android:layout_marginTop="8dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnEliminarPartido"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Eliminar" android:textColor="?attr/colorError"
+                android:visibility="gone"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

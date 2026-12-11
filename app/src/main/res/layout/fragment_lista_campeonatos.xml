@@ -9,11 +9,19 @@
         <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             app:titleEnabled="false">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Torneos y Campeonatos"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                android:textStyle="bold"
-                android:textColor="?attr/colorOnSurface"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Torneos y Campeonatos"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnVerPartidos"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Partidos" android:layout_marginEnd="16dp"/>
+            </LinearLayout>
         </com.google.android.material.appbar.MaterialToolbar>
 
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCampeonatos"

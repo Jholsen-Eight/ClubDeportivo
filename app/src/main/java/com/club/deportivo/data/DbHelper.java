@@ -53,6 +53,7 @@ public class DbHelper extends SQLiteOpenHelper {
         db.execSQL(DbContract.SQL_CREAR_EQUIPO);
         db.execSQL(DbContract.SQL_CREAR_CAMPEONATO);
         db.execSQL(DbContract.SQL_CREAR_INSCRIPCION_EQUIPO);
+        db.execSQL(DbContract.SQL_CREAR_PARTIDO);
 
         insertarUsuario(db, ADMIN_EMAIL, ADMIN_CLAVE_INICIAL, Rol.ADMIN, null, true);
 
@@ -63,6 +64,7 @@ public class DbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + DbContract.PartidoT.TABLA);
         db.execSQL("DROP TABLE IF EXISTS " + DbContract.InscripcionEquipoT.TABLA);
         db.execSQL("DROP TABLE IF EXISTS " + DbContract.CampeonatoT.TABLA);
         db.execSQL("DROP TABLE IF EXISTS " + DbContract.EquipoT.TABLA);
@@ -104,6 +106,20 @@ public class DbHelper extends SQLiteOpenHelper {
 
         insertarInscripcion(db, c1, e1, 1);
         insertarInscripcion(db, c1, e2, 1);
+        insertarPartido(db, c1, e1, e2, "2026-03-15", "15:30", "Cancha Principal 1", "PROGRAMADO");
+    }
+
+    private void insertarPartido(SQLiteDatabase db, long idCampeonato, long idEquipoLocal, long idEquipoVisita,
+                                 String fecha, String hora, String campo, String estado) {
+        ContentValues v = new ContentValues();
+        v.put(DbContract.PartidoT.ID_CAMPEONATO, idCampeonato);
+        v.put(DbContract.PartidoT.ID_EQUIPO_LOCAL, idEquipoLocal);
+        v.put(DbContract.PartidoT.ID_EQUIPO_VISITA, idEquipoVisita);
+        v.put(DbContract.PartidoT.FECHA, fecha);
+        v.put(DbContract.PartidoT.HORA, hora);
+        v.put(DbContract.PartidoT.CAMPO, campo);
+        v.put(DbContract.PartidoT.ESTADO, estado);
+        db.insertOrThrow(DbContract.PartidoT.TABLA, null, v);
     }
 
     private long insertarEquipo(SQLiteDatabase db, String dniDelegado, String nombre, String logoUrl, String estado) {
